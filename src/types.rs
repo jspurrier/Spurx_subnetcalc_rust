@@ -1,6 +1,9 @@
 use serde::{Deserialize, Serialize};
 use std::net::{Ipv4Addr, Ipv6Addr};
 
+/// Maximum number of subnets listed when splitting a network.
+pub const MAX_DISPLAYED_SUBNETS: usize = 256;
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type")]
 pub enum CalculationResult {

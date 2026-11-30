@@ -159,8 +159,6 @@ spurx-ipcalc 2001:db8:85a3::/64
 === Capacity & Address Range ===
   First Address          : 2001:db8:85a3::
   Last Address           : 2001:db8:85a3:0:ffff:ffff:ffff:ffff
-  Address Range          : 2001:db8:85a3:: -
-                         2001:db8:85a3:0:ffff:ffff:ffff:ffff
   Total Addresses        : 18,446,744,073,709,551,616 (2^64)
   Scope Note             : Standard IPv6 Subnet (SLAAC / Interface ID: 64-bit)
 

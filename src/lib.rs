@@ -13,15 +13,12 @@ pub fn calculate(
     netmask: Option<&str>,
     split_prefix: Option<u8>,
 ) -> Result<CalculationResult, String> {
-    let parsed_net = parser::parse_network_input(input, netmask)?;
-    match parsed_net {
-        IpNet::V4(v4_net) => {
-            let res = ipv4::calculate_ipv4(&v4_net, input, split_prefix)?;
-            Ok(CalculationResult::V4(res))
+    match parser::parse_network_input(input, netmask)? {
+        IpNet::V4(network) => {
+            ipv4::calculate_ipv4(&network, input, split_prefix).map(CalculationResult::V4)
         }
-        IpNet::V6(v6_net) => {
-            let res = ipv6::calculate_ipv6(&v6_net, input, split_prefix)?;
-            Ok(CalculationResult::V6(res))
+        IpNet::V6(network) => {
+            ipv6::calculate_ipv6(&network, input, split_prefix).map(CalculationResult::V6)
         }
     }
 }
