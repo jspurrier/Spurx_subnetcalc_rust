@@ -189,7 +189,7 @@ pub fn format_with_commas(number: u128) -> String {
     let mut result = String::new();
     let length = digits.len();
     for (index, digit) in digits.chars().enumerate() {
-        if index > 0 && (length - index).is_multiple_of(3) {
+        if index > 0 && (length - index) % 3 == 0 {
             result.push(',');
         }
         result.push(digit);

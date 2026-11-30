@@ -1,0 +1,53 @@
+name: Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            binary: spurx-ipcalc
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            binary: spurx-ipcalc.exe
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            binary: spurx-ipcalc
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            binary: spurx-ipcalc
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Test
+        # The Intel macOS binary is cross-compiled on an Apple Silicon runner, so it can't run here.
+        if: matrix.target != 'x86_64-apple-darwin'
+        run: cargo test --target ${{ matrix.target }}
+
+      - name: Build release binary
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spurx-ipcalc-${{ matrix.target }}
+          path: target/${{ matrix.target }}/release/${{ matrix.binary }}

@@ -2,6 +2,7 @@
 name = "spurx-ipcalc"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.74"
 authors = ["Spurx"]
 description = "A fast, cross-platform CLI subnet calculator for IPv4 and IPv6"
 readme = "README.md"

@@ -48,12 +48,12 @@ Supports **Linux**, **macOS**, and **Windows**.
 ## Installation & Building
 
 ### Prerequisites
-- [Rust & Cargo](https://rustup.rs/) (version 1.70 or newer).
+- [Rust & Cargo](https://rustup.rs/) (version 1.74 or newer).
 
 ### Build from Source
 ```bash
-git clone https://github.com/spurx/Spurx_subnet_calc_rust.git
-cd Spurx_subnet_calc_rust
+git clone https://github.com/jspurrier/Spurx_subnetcalc_rust.git
+cd Spurx_subnetcalc_rust
 
 # Build release binary (fully optimized)
 cargo build --release
