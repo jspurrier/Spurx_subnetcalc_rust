@@ -50,6 +50,17 @@ Supports **Linux**, **macOS**, and **Windows**.
 ### Prerequisites
 - [Rust & Cargo](https://rustup.rs/) (version 1.74 or newer).
 
+### Download a Prebuilt Binary
+Each [release](https://github.com/jspurrier/Spurx_subnetcalc_rust/releases) provides an archive per platform. There is nothing to install: extract it and run the binary.
+```bash
+tar -xzf spurx-ipcalc-x86_64-unknown-linux-musl.tar.gz   # or aarch64-apple-darwin / x86_64-apple-darwin
+cd spurx-ipcalc-x86_64-unknown-linux-musl
+./spurx-ipcalc 192.168.0.0/24
+```
+The Linux build is statically linked, so it runs on any distribution. On Windows, unzip the archive and run `spurx-ipcalc.exe`. To use it from anywhere, copy the binary into a directory on your `PATH` (for example `/usr/local/bin`).
+
+Releases are created by pushing a version tag such as `v0.1.0`. Every push also builds all platforms and attaches the archives to the workflow run.
+
 ### Build from Source
 ```bash
 git clone https://github.com/jspurrier/Spurx_subnetcalc_rust.git
@@ -213,6 +224,4 @@ cargo clippy -- -D warnings
 
 ## License
 
-Dual-licensed under either of:
-- Apache License, Version 2.0
-- MIT License
+Licensed under the [GNU General Public License v3.0](LICENSE).

@@ -6,7 +6,7 @@ rust-version = "1.74"
 authors = ["Spurx"]
 description = "A fast, cross-platform CLI subnet calculator for IPv4 and IPv6"
 readme = "README.md"
-license = "MIT OR Apache-2.0"
+license = "GPL-3.0-only"
 
 [lib]
 name = "spurx_ipcalc"

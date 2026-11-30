@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [main, master]
+    tags: ["v*"]
   pull_request:
 
 env:
@@ -16,18 +17,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # musl gives a fully static Linux binary that runs on any distribution
           - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-            binary: spurx-ipcalc
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
-            binary: spurx-ipcalc.exe
+            target: x86_64-unknown-linux-musl
           - os: macos-latest
             target: aarch64-apple-darwin
-            binary: spurx-ipcalc
           - os: macos-latest
             target: x86_64-apple-darwin
-            binary: spurx-ipcalc
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +37,10 @@ jobs:
         with:
           key: ${{ matrix.target }}
 
+      - name: Install musl tools
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
       - name: Test
         # The Intel macOS binary is cross-compiled on an Apple Silicon runner, so it can't run here.
         if: matrix.target != 'x86_64-apple-darwin'
@@ -47,7 +49,43 @@ jobs:
       - name: Build release binary
         run: cargo build --release --target ${{ matrix.target }}
 
+      - name: Package (tar.gz)
+        if: runner.os != 'Windows'
+        run: |
+          package=spurx-ipcalc-${{ matrix.target }}
+          mkdir "$package"
+          cp target/${{ matrix.target }}/release/spurx-ipcalc LICENSE README.md "$package"
+          tar -czf "$package.tar.gz" "$package"
+
+      - name: Package (zip)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $package = "spurx-ipcalc-${{ matrix.target }}"
+          New-Item -ItemType Directory $package
+          Copy-Item target/${{ matrix.target }}/release/spurx-ipcalc.exe, LICENSE, README.md $package
+          Compress-Archive -Path $package -DestinationPath "$package.zip"
+
       - uses: actions/upload-artifact@v4
         with:
           name: spurx-ipcalc-${{ matrix.target }}
-          path: target/${{ matrix.target }}/release/${{ matrix.binary }}
+          path: |
+            spurx-ipcalc-*.tar.gz
+            spurx-ipcalc-*.zip
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
